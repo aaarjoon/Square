@@ -1,6 +1,6 @@
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt Square-master/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt	2026-11-24 06:51:09.235770002 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt	2026-11-24 12:39:47.507025879 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt b/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt
+--- a/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt	2026-11-30 14:31:03.012678434 +0000
++++ b/app/src/main/java/dev/lelonio/square/data/PreferencesStore.kt	2026-11-30 14:31:03.024567589 +0000
 @@ -127,8 +127,14 @@
          prefs.edit().putString(KEY_PREFERRED_LYRICS, value).apply()
      }
@@ -18,9 +18,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/data/Preferenc
  
      private val _lyricsStyle = MutableStateFlow(
          LyricsStyle.entries.firstOrNull { it.name == prefs.getString(KEY_LYRICS_STYLE, null) } ?: LyricsStyle.ANIMATED,
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt	2026-11-24 06:51:09.239751855 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt	2026-11-24 06:51:09.268254405 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt b/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt	2026-11-30 14:31:03.017926863 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/ClassicLyricsView.kt	2026-11-30 14:31:03.029263393 +0000
 @@ -151,7 +151,7 @@
  }
  
@@ -39,9 +39,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Clas
      line: LyricLine,
      ranges: List<IntRange?>,
      positionMs: Long,
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt	1970-01-01 05:30:00.000000000 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt	2026-11-24 06:51:16.680924033 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt b/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/ConstellationLyricsView.kt	2026-11-30 14:31:03.029314138 +0000
 @@ -0,0 +1,371 @@
 +package dev.lelonio.square.ui.player
 +
@@ -414,10 +414,10 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Cons
 +        }
 +    }
 +}
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt	1970-01-01 05:30:00.000000000 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt	2026-11-24 17:31:20.408100290 +0530
-@@ -0,0 +1,389 @@
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt b/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/KineticLyricsView.kt	2026-11-30 14:31:03.029706152 +0000
+@@ -0,0 +1,426 @@
 +package dev.lelonio.square.ui.player
 +
 +import androidx.compose.foundation.Canvas
@@ -505,6 +505,43 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Kine
 +    "water" to "💧", "ocean" to "🌊", "sea" to "🌊",
 +    "gold" to "🥇", "crown" to "👑", "king" to "👑", "queen" to "👑",
 +    "pain" to "💔", "broken" to "💔",
++    // People and places.
++    "he" to "🕺", "him" to "🕺", "his" to "🕺", "he's" to "🕺", "guy" to "🕺", "boy" to "🕺",
++    "man" to "🕺", "dude" to "🕺", "daddy" to "🕺",
++    "she" to "💃", "her" to "💃", "she's" to "💃", "girl" to "💃", "woman" to "💃",
++    "lady" to "💃", "mama" to "💃", "shorty" to "💃",
++    "peak" to "⛰️", "peaks" to "⛰️", "mountain" to "⛰️", "mountains" to "⛰️",
++    "hill" to "⛰️", "hills" to "⛰️", "summit" to "⛰️", "cliff" to "⛰️",
++    "street" to "🛣️", "streets" to "🛣️", "road" to "🛣️", "city" to "🌆",
++    "tokyo" to "🗼", "paris" to "🗼", "beach" to "🏖️", "island" to "🏝️",
++    // Things.
++    "plane" to "✈️", "fly" to "✈️", "flying" to "✈️", "flight" to "✈️", "wings" to "🪽",
++    "bird" to "🕊️", "birds" to "🕊️", "dove" to "🕊️",
++    "key" to "🔑", "keys" to "🔑", "lock" to "🔒", "door" to "🚪",
++    "gift" to "🎁", "birthday" to "🎂", "cake" to "🍰", "coffee" to "☕",
++    "drink" to "🥂", "drinks" to "🥂", "champagne" to "🍾", "wine" to "🍷", "beer" to "🍺",
++    "rose" to "🌹", "roses" to "🌹", "flower" to "🌸", "flowers" to "🌸",
++    "wolf" to "🐺", "dog" to "🐶", "cat" to "🐱", "snake" to "🐍", "lion" to "🦁",
++    "friend" to "🤝", "friends" to "🤝", "family" to "👨‍👩‍👧",
++    "baby" to "👶", "mom" to "👩", "mother" to "👩", "dad" to "👨", "father" to "👨",
++    "hand" to "✋", "hands" to "✋", "fingers" to "☝️", "lips" to "👄",
++    "dress" to "👗", "shoes" to "👟", "heels" to "👠", "chain" to "⛓️", "diamond" to "💎",
++    "diamonds" to "💎", "ring" to "💍",
++    // Feelings and actions.
++    "run" to "🏃", "running" to "🏃", "walk" to "🚶", "walking" to "🚶",
++    "fight" to "🥊", "war" to "⚔️", "strong" to "💪", "work" to "💼", "hustle" to "💼",
++    "sleep" to "😴", "tired" to "😴", "laugh" to "😂", "joy" to "😄", "happy" to "😄",
++    "sad" to "😞", "lonely" to "😔", "alone" to "😔", "scared" to "😨", "afraid" to "😨",
++    "angry" to "😡", "rage" to "😡", "crazy" to "🤪", "wild" to "🤪", "party" to "🎉",
++    "free" to "🕊️", "freedom" to "🕊️", "pray" to "🙏", "god" to "🙏", "heaven" to "😇",
++    "hell" to "😈", "ghost" to "👻", "magic" to "✨", "believe" to "✨", "wish" to "🌠",
++    "secret" to "🤫", "quiet" to "🤫", "listen" to "👂", "hear" to "👂", "sound" to "🔊",
++    "loud" to "🔊", "light" to "💡", "lights" to "💡", "flash" to "📸", "flashing" to "📸",
++    "camera" to "📸", "mirror" to "🪞", "bed" to "🛏️", "rich" to "🤑", "win" to "🏆",
++    "winner" to "🏆", "champion" to "🏆", "top" to "🏆", "wait" to "⏳", "waiting" to "⏳",
++    "tonight" to "🌃", "midnight" to "🌃", "morning" to "🌅", "sunset" to "🌇",
++    "thunder" to "⛈️", "snow" to "❄️", "cold" to "🥶", "ice" to "🧊",
++    "wind" to "💨", "smoke" to "💨", "gone" to "👋", "goodbye" to "👋", "hello" to "👋",
 +)
 +
 +private fun iconFor(word: String): String? =
@@ -807,9 +844,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Kine
 +    val near = if (place > 0f) 0.6f else 0.65f
 +    return if (a <= 1f) mixF(1f, near, a) else mixF(near, 0f, (a - 1f).coerceIn(0f, 1f))
 +}
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt	2026-11-24 06:51:09.239948952 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt	2026-11-24 12:39:47.509668981 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt b/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt	2026-11-30 14:31:03.018145601 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/LyricsOptions.kt	2026-11-30 14:31:03.029725713 +0000
 @@ -232,32 +232,41 @@
                      }
                  }
@@ -876,9 +913,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Lyri
                      }
                  }
              }
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt	1970-01-01 05:30:00.000000000 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt	2026-11-24 09:48:18.152978976 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt b/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/MessagesLyricsView.kt	2026-11-30 14:31:03.029481540 +0000
 @@ -0,0 +1,688 @@
 +package dev.lelonio.square.ui.player
 +
@@ -1568,10 +1605,10 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Mess
 +        }
 +    }
 +}
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt	1970-01-01 05:30:00.000000000 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt	2026-11-24 17:55:00.073718974 +0530
-@@ -0,0 +1,691 @@
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt b/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/NotificationsLyricsView.kt	2026-11-30 14:31:03.029740254 +0000
+@@ -0,0 +1,784 @@
 +package dev.lelonio.square.ui.player
 +
 +import androidx.compose.animation.core.Animatable
@@ -1645,18 +1682,22 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 + */
 +private const val ARRIVE_LEAD_MS = 150L
 +
-+/** How many cards show behind the newest while the stack is closed. */
-+private const val BEHIND = 2
-+
 +/**
 + * What a line of lyrics is about, which decides the little picture on its
 + * notification. Each mood has a picture drawn here (so there is nothing to
 + * add to the project), a colour for the tile it sits on, and the words that
 + * suggest it. A line is given the mood whose words it has the most of; where
 + * two are level the one listed first wins, and a line with none of them gets
-+ * the music note.
++ * one of the picture-only moods (the music note among them), chosen from the
++ * line so that it is the same each time.
 + */
-+private enum class Mood(val top: Color, val bottom: Color, val words: Set<String>) {
++private enum class Mood(
++    val top: Color,
++    val bottom: Color,
++    val words: Set<String>,
++    /** A picture that is an emoji rather than a drawing; null for the drawn ones. */
++    val emoji: String? = null,
++) {
 +    LOVE(
 +        Color(0xFFFF7A8E), Color(0xFFFF2D55),
 +        setOf(
@@ -1680,7 +1721,7 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +        setOf(
 +            "street", "streets", "road", "roads", "highway", "avenue", "boulevard", "city",
 +            "cities", "town", "hometown", "downtown", "neighborhood", "block", "corner",
-+            "island", "beach", "mountain", "mountains", "valley", "desert", "forest", "bridge",
++            "island", "beach", "valley", "desert", "forest", "bridge",
 +            "airport", "station", "map", "address", "miles", "country", "world",
 +            "paris", "london", "tokyo", "york", "angeles", "california", "texas", "miami",
 +            "chicago", "brooklyn", "harlem", "manhattan", "vegas", "hollywood", "detroit",
@@ -1782,15 +1823,222 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +            "chorus", "vinyl", "speaker", "headphones",
 +        ),
 +    ),
++    HE(
++        Color(0xFF38BDF8), Color(0xFF0369A1),
++        setOf(
++            "he", "he's", "he'll", "he'd", "him", "his", "guy", "guys", "boy", "boys", "man",
++            "men", "dude", "bro", "brother", "daddy", "father", "husband", "gentleman", "mister",
++        ),
++        "\uD83D\uDD7A",
++    ),
++    SHE(
++        Color(0xFFF9A8D4), Color(0xFFDB2777),
++        setOf(
++            "she", "she's", "she'll", "she'd", "her", "hers", "girl", "girls", "woman", "women",
++            "lady", "ladies", "mama", "mother", "wife", "sister", "miss", "gal", "shorty",
++        ),
++        "\uD83D\uDC83",
++    ),
++    MOUNTAIN(
++        Color(0xFF94A3B8), Color(0xFF475569),
++        setOf(
++            "peak", "peaks", "mountain", "mountains", "hill", "hills", "cliff", "cliffs",
++            "summit", "climb", "climbing", "climbed", "everest", "alps", "rocky", "canyon",
++        ),
++        "\u26F0\uFE0F",
++    ),
++    CAR(
++        Color(0xFF64748B), Color(0xFF1E293B),
++        setOf(
++            "car", "cars", "ride", "riding", "rode", "wheel", "wheels", "truck", "taxi", "cab",
++            "motorcycle", "bike", "engine", "tires", "tire", "ferrari", "lambo", "benz", "bmw",
++            "mercedes", "bentley", "porsche", "uber", "seat", "highway", "traffic", "gas",
++        ),
++        "\uD83D\uDE97",
++    ),
++    PLANE(
++        Color(0xFF7DD3FC), Color(0xFF0284C7),
++        setOf(
++            "plane", "planes", "flight", "flights", "fly", "flying", "flew", "flown", "wings",
++            "wing", "airplane", "jet", "jets", "travel", "trip", "passport", "landing", "land",
++            "takeoff", "pilot", "cloud", "clouds",
++        ),
++        "\u2708\uFE0F",
++    ),
++    PHONE(
++        Color(0xFF4ADE80), Color(0xFF15803D),
++        setOf(
++            "phone", "phones", "call", "calls", "calling", "called", "text", "texting", "texts",
++            "message", "messages", "dial", "number", "ring", "ringing", "whatsapp", "instagram",
++            "snapchat", "tweet", "post", "dm", "online", "screen", "email", "voicemail",
++        ),
++        "\uD83D\uDCF1",
++    ),
++    EYES(
++        Color(0xFFA5B4FC), Color(0xFF4F46E5),
++        setOf(
++            "eyes", "eye", "look", "looks", "looking", "looked", "see", "sees", "seeing", "saw",
++            "seen", "watch", "watching", "watched", "stare", "staring", "face", "faces", "view",
++            "vision", "blind", "show", "shows", "sight",
++        ),
++        "\uD83D\uDC40",
++    ),
++    HOME(
++        Color(0xFFFDBA74), Color(0xFFEA580C),
++        setOf(
++            "home", "house", "houses", "door", "doors", "room", "rooms", "window", "windows",
++            "roof", "kitchen", "wall", "walls", "bedroom", "couch", "porch", "inside", "stairs",
++            "apartment", "mansion", "neighbor", "neighbors",
++        ),
++        "\uD83C\uDFE0",
++    ),
++    DRINK(
++        Color(0xFFFCD34D), Color(0xFFB45309),
++        setOf(
++            "drink", "drinks", "drinking", "drinkin", "drunk", "wine", "champagne", "whiskey",
++            "vodka", "beer", "bottle", "bottles", "bar", "toast", "shots", "shot", "liquor",
++            "cocktail", "sip", "sipping", "hennessy", "tequila", "rum", "henny",
++        ),
++        "\uD83E\uDD42",
++    ),
++    FOOD(
++        Color(0xFFFCA5A5), Color(0xFFDC2626),
++        setOf(
++            "eat", "eating", "ate", "food", "hungry", "sweet", "sugar", "taste", "tasting",
++            "candy", "cake", "coffee", "pizza", "bread", "apple", "cherry", "peach", "lemon",
++            "burger", "dinner", "lunch", "breakfast", "cook", "cooking", "milk", "chocolate",
++        ),
++        "\uD83C\uDF52",
++    ),
++    FLOWER(
++        Color(0xFFFDA4AF), Color(0xFFE11D48),
++        setOf(
++            "rose", "roses", "flower", "flowers", "garden", "petal", "petals", "bloom",
++            "blossom", "spring", "daisy", "lily", "tulip", "grow", "growing", "grew", "seed",
++            "tree", "trees", "leaf", "leaves",
++        ),
++        "\uD83C\uDF39",
++    ),
++    ANIMAL(
++        Color(0xFFD6A77A), Color(0xFF92400E),
++        setOf(
++            "wolf", "wolves", "dog", "dogs", "puppy", "cat", "cats", "tiger", "lion", "snake",
++            "horse", "bear", "fox", "bull", "monkey", "animal", "animals", "beast", "bird",
++            "birds", "dove", "eagle", "butterfly", "bee", "fish", "spider", "bat", "rabbit",
++        ),
++        "\uD83D\uDC3A",
++    ),
++    DEVIL(
++        Color(0xFFA78BFA), Color(0xFF581C87),
++        setOf(
++            "devil", "hell", "demon", "demons", "sin", "sins", "sinner", "evil", "wicked", "bad",
++            "naughty", "tempt", "temptation", "trouble", "villain", "curse", "cursed", "haunt",
++            "haunted", "poison", "danger", "dangerous", "trap", "guilty",
++        ),
++        "\uD83D\uDE08",
++    ),
++    HANDS(
++        Color(0xFFFDE68A), Color(0xFFD97706),
++        setOf(
++            "hand", "hands", "finger", "fingers", "touch", "touching", "skin", "body", "bodies",
++            "lips", "arms", "arm", "feet", "legs", "leg", "head", "hair", "fist", "knees",
++            "shoulder", "shoulders", "neck", "chest", "back", "hug", "hugs",
++        ),
++        "\u270B",
++    ),
++    STYLE(
++        Color(0xFFF0ABFC), Color(0xFFA21CAF),
++        setOf(
++            "dress", "dresses", "shoes", "heels", "jeans", "jacket", "coat", "hat", "designer",
++            "gucci", "prada", "louis", "chanel", "fashion", "wear", "wearing", "wore", "clothes",
++            "rolex", "chain", "chains", "jewelry", "shades", "sunglasses", "fur", "silk", "fresh",
++            "drip", "sneakers", "cap", "outfit", "pink", "mirror",
++        ),
++        "\uD83D\uDC57",
++    ),
++    WALK(
++        Color(0xFF86EFAC), Color(0xFF166534),
++        setOf(
++            "walk", "walks", "walking", "walkin", "walked", "step", "steps", "stepping", "stroll",
++            "wander", "wandering", "path", "journey", "follow", "following", "followed", "come",
++            "comes", "coming", "came", "goin", "going", "gonna", "back", "away", "around", "ahead",
++            "leading", "lead", "toward", "towards", "along", "forward", "chase", "chasing",
++        ),
++        "\uD83D\uDEB6",
++    ),
++    GIFT(
++        Color(0xFFFCA5A5), Color(0xFFB91C1C),
++        setOf(
++            "gift", "gifts", "present", "presents", "birthday", "christmas", "wrap", "surprise",
++            "gave", "give", "gives", "giving", "bow", "ribbon", "wedding", "ring", "promise",
++        ),
++        "\uD83C\uDF81",
++    ),
++    KEY(
++        Color(0xFFFDE047), Color(0xFFA16207),
++        setOf(
++            "key", "keys", "lock", "locked", "unlock", "open", "opened", "opens", "chain",
++            "trapped", "prison", "jail", "cage", "escape", "free",
++        ),
++        "\uD83D\uDD11",
++    ),
++    CHAT(
++        Color(0xFF5EEAD4), Color(0xFF0F766E),
++        setOf(
++            "say", "says", "said", "saying", "tell", "tells", "told", "telling", "talk", "talks",
++            "talking", "talkin", "speak", "speaking", "spoke", "words", "word", "whisper",
++            "whispers", "ask", "asked", "asking", "answer", "listen", "listening", "hear", "heard",
++            "name", "truth", "swear", "promise", "mouth", "voice", "call", "lie", "lies",
++            "shout", "yell", "yelling",
++        ),
++        "\uD83D\uDCAC",
++    ),
++    CROWD(
++        Color(0xFF93C5FD), Color(0xFF1D4ED8),
++        setOf(
++            "friend", "friends", "people", "everybody", "everyone", "crowd", "team", "we", "we're",
++            "us", "together", "our", "they", "them", "their", "gang", "squad", "homies", "tribe",
++            "family", "party", "nobody", "somebody", "someone", "anyone", "folks", "town",
++        ),
++        "\uD83D\uDC65",
++    ),
++    STRONG(
++        Color(0xFFFB923C), Color(0xFFC2410C),
++        setOf(
++            "strong", "stronger", "strength", "tough", "fight", "fighting", "fought", "battle",
++            "war", "hustle", "grind", "work", "working", "worked", "hard", "harder", "push",
++            "pushing", "try", "trying", "tried", "ready", "stand", "standing", "stood", "fall",
++            "falling", "fell", "rise", "rising", "rose", "up", "higher", "bold", "brave", "survive",
++        ),
++        "\uD83D\uDCAA",
++    ),
++    QUESTION(
++        Color(0xFFC4B5FD), Color(0xFF6D28D9),
++        setOf(
++            "why", "what", "what's", "how", "who", "who's", "where", "when", "which", "wonder",
++            "wondering", "question", "questions", "maybe", "guess", "unsure", "doubt", "if",
++        ),
++        "\u2753",
++    ),
++    // The last four have no words. They are what a line with no keyword gets,
++    // one of them chosen from the line itself, so that such lines do not all
++    // show the same picture.
++    SPARKLE(Color(0xFFD8B4FE), Color(0xFF9333EA), emptySet(), "\u2728"),
++    MIC(Color(0xFFFDA4AF), Color(0xFFE11D48), emptySet(), "\uD83C\uDFA4"),
++    HEADPHONES(Color(0xFF67E8F9), Color(0xFF0E7490), emptySet(), "\uD83C\uDFA7"),
++    VIBES(Color(0xFFFCD34D), Color(0xFFEA580C), emptySet(), "\uD83C\uDFB6"),
 +}
 +
-+/** The mood of a line: the one whose words it has most of, else the music note. */
++/** The moods a line with no keyword is given one of, so they are not all the same picture. */
++private val Fillers = listOf(Mood.MUSIC, Mood.SPARKLE, Mood.MIC, Mood.HEADPHONES, Mood.VIBES)
++
++/** The mood of a line: the one whose words it has most of, else one of the [Fillers]. */
 +private fun moodOf(text: String): Mood {
 +    val words = text.lowercase()
 +        .split(Regex("[^a-z']+"))
 +        .map { it.trim('\'') }
 +        .filter { it.isNotEmpty() }
-+    var best = Mood.MUSIC
++    var best: Mood? = null
 +    var bestCount = 0
 +    for (mood in Mood.entries) {
 +        val count = words.count { it in mood.words }
@@ -1799,7 +2047,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +            bestCount = count
 +        }
 +    }
-+    return best
++    if (best != null) return best
++    if ('?' in text) return Mood.QUESTION
++    return Fillers[Math.floorMod(text.trim().lowercase().hashCode(), Fillers.size)]
 +}
 +
 +private val GlyphPaths = HashMap<String, Path>()
@@ -1931,6 +2181,8 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +                drawRect(white, topLeft = Offset(11.6f, 3.5f), size = Size(2f, 14.3f))
 +                drawPath(glyph("M13.4 3.5 C16.8 4.4 18.8 6.6 18.4 10.6 C17.2 8.8 15.4 8 13.4 8 Z"), white)
 +            }
++            // The others are emoji, shown as text by MoodTile.
++            else -> Unit
 +        }
 +    }
 +}
@@ -1947,25 +2199,24 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +            .border(1.dp, Color.White.copy(alpha = 0.22f), shape),
 +        contentAlignment = Alignment.Center,
 +    ) {
-+        Canvas(Modifier.size(28.dp)) { drawMood(mood) }
++        val emoji = mood.emoji
++        if (emoji != null) {
++            Text(emoji, fontSize = 26.sp, lineHeight = 30.sp)
++        } else {
++            Canvas(Modifier.size(28.dp)) { drawMood(mood) }
++        }
 +    }
 +}
 +
 +/**
 + * The lyrics as notifications, the way a phone stacks them.
 + *
-+ * Each part of the song arrives as a glass notification: the lyric in bold,
-+ * "now" at the corner, and on the left a coloured tile with a picture for
-+ * what the line is about: a heart for love, a map pin for a place, a
-+ * lightning bolt for energy, a flame, a moon, a clock, and so on. The next
-+ * one drops in over it with a little spring, and the one before slips
-+ * back, leaving only its edge showing under the new one, like the pile of
-+ * them on a lock screen.
-+ *
-+ * Touching the pile, or pulling on it, opens it out into a list of everything
-+ * sung so far, newest first, which can be scrolled; a card pressed there
-+ * seeks to its line, and "Show less" closes it again. While it is open, new
-+ * lines still arrive at the top.
++ * Each part of the song arrives as a glass notification at the top of a
++ * list: the lyric in bold, "now" at the corner, and on the left a coloured
++ * tile with a picture for what the line is about: a heart for love, a map
++ * pin for a place, a dancer for "she", a mountain for a peak, and so on. The
++ * older ones move down, so the list fills the screen as the song goes on. It
++ * scrolls, and a card pressed there seeks to its line.
 + *
 + * Lyrics that are not synced have no "now" for a pile to follow, so they are
 + * shown plainly, as in the classic view.
@@ -2011,135 +2262,29 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +        (0..activeLine).filter { lyrics.lines[it].text.isNotBlank() }.asReversed()
 +    }
 +
-+    var open by remember(lyrics) { mutableStateOf(false) }
-+
 +    if (shown.isEmpty()) return
 +
-+    if (open) {
-+        OpenedPile(
-+            lyrics = lyrics,
-+            shown = shown,
-+            showTranslation = showTranslation,
-+            onSeek = onSeek,
-+            onClose = { open = false },
-+            modifier = modifier,
-+        )
-+    } else {
-+        ClosedPile(
-+            lyrics = lyrics,
-+            shown = shown,
-+            showTranslation = showTranslation,
-+            onOpen = { open = true },
-+            modifier = modifier,
-+        )
-+    }
++    NotificationList(
++        lyrics = lyrics,
++        shown = shown,
++        showTranslation = showTranslation,
++        onSeek = onSeek,
++        modifier = modifier,
++    )
 +}
 +
-+/** The newest notification, with the edges of the ones before it showing behind. */
++/**
++ * Everything sung so far as a list of notifications, newest first. The list
++ * fills the screen, so no part of it is left empty, and it can be scrolled.
++ */
 +@Composable
-+private fun ClosedPile(
-+    lyrics: Lyrics,
-+    shown: List<Int>,
-+    showTranslation: Boolean,
-+    onOpen: () -> Unit,
-+    modifier: Modifier,
-+) {
-+    val ink = GlassInk
-+    val newest = shown.first()
-+    val behind = minOf(BEHIND, shown.size - 1)
-+
-+    Box(
-+        modifier
-+            .fillMaxSize()
-+            .padding(start = 16.dp, end = 64.dp, top = 72.dp),
-+        contentAlignment = Alignment.TopCenter,
-+    ) {
-+        Box(
-+            Modifier
-+                .fillMaxWidth()
-+                .clickable(onClick = onOpen)
-+                .pointerInput(Unit) {
-+                    detectVerticalDragGestures { _, drag -> if (abs(drag) > 4f) onOpen() }
-+                },
-+        ) {
-+            // The edges of the ones before, farthest first. They take the
-+            // newest card's size, so each shows as a strip under it.
-+            for (rank in behind downTo 1) {
-+                val scale = 1f - 0.06f * rank
-+                Box(
-+                    Modifier
-+                        .matchParentSize()
-+                        .graphicsLayer {
-+                            scaleX = scale
-+                            scaleY = scale
-+                            translationY = rank * 10.dp.toPx() + size.height * (1f - scale) / 2f
-+                            alpha = 1f - 0.3f * rank
-+                        }
-+                        .glass(ink),
-+                )
-+            }
-+
-+            // The one that was newest a moment ago slips back under the new one.
-+            if (shown.size > 1) {
-+                key(shown[1]) {
-+                    val slip = remember { Animatable(0f) }
-+                    LaunchedEffect(Unit) { slip.animateTo(1f, tween(260)) }
-+                    val line = lyrics.lines[shown[1]]
-+                    NotificationCard(
-+                        time = "now",
-+                        text = line.text,
-+                        translation = line.translation.takeIf { showTranslation && !it.isNullOrBlank() },
-+                        modifier = Modifier
-+                            .matchParentSize()
-+                            .clip(RoundedCornerShape(30.dp))
-+                            .graphicsLayer {
-+                                val p = slip.value
-+                                scaleX = 1f - 0.06f * p
-+                                scaleY = 1f - 0.06f * p
-+                                translationY = 10.dp.toPx() * p + size.height * 0.06f * p / 2f
-+                                alpha = 1f - p
-+                            },
-+                    )
-+                }
-+            }
-+
-+            // The new one drops in over them.
-+            key(newest) {
-+                val arrive = remember { Animatable(0f) }
-+                LaunchedEffect(Unit) {
-+                    arrive.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMedium))
-+                }
-+                val line = lyrics.lines[newest]
-+                NotificationCard(
-+                    time = "now",
-+                    text = line.text,
-+                    translation = line.translation.takeIf { showTranslation && !it.isNullOrBlank() },
-+                    modifier = Modifier
-+                        .fillMaxWidth()
-+                        .graphicsLayer {
-+                            val p = arrive.value
-+                            translationY = -(1f - p) * 40.dp.toPx()
-+                            alpha = p.coerceIn(0f, 1f)
-+                            scaleX = 0.94f + 0.06f * p
-+                            scaleY = 0.94f + 0.06f * p
-+                        },
-+                )
-+            }
-+        }
-+    }
-+}
-+
-+/** Everything sung so far as a list of notifications, newest first. */
-+@Composable
-+private fun OpenedPile(
++private fun NotificationList(
 +    lyrics: Lyrics,
 +    shown: List<Int>,
 +    showTranslation: Boolean,
 +    onSeek: (Long) -> Unit,
-+    onClose: () -> Unit,
 +    modifier: Modifier,
 +) {
-+    val ink = GlassInk
 +    val listState = remember(lyrics) { LazyListState() }
 +    val newest = shown.first()
 +
@@ -2158,21 +2303,6 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +        verticalArrangement = Arrangement.spacedBy(8.dp),
 +        modifier = modifier.fillMaxSize(),
 +    ) {
-+        item(key = "close") {
-+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-+                Text(
-+                    stringResource(R.string.lyrics_notifications_show_less),
-+                    style = MaterialTheme.typography.labelLarge,
-+                    fontWeight = FontWeight.SemiBold,
-+                    color = ink,
-+                    modifier = Modifier
-+                        .clip(RoundedCornerShape(50))
-+                        .glass(ink, RoundedCornerShape(50))
-+                        .clickable(onClick = onClose)
-+                        .padding(horizontal = 14.dp, vertical = 7.dp),
-+                )
-+            }
-+        }
 +        items(shown, key = { it }) { index ->
 +            val line: LyricLine = lyrics.lines[index]
 +            NotificationCard(
@@ -2263,9 +2393,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Noti
 +    val seconds = (ms / 1000L).coerceAtLeast(0L)
 +    return "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
 +}
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt	1970-01-01 05:30:00.000000000 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt	2026-11-24 06:51:09.269980072 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt b/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/PlaceHints.kt	2026-11-30 14:31:03.029757913 +0000
 @@ -0,0 +1,172 @@
 +package dev.lelonio.square.ui.player
 +
@@ -2439,9 +2569,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Plac
 +    }
 +    return null
 +}
-diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt
---- Square-orig/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt	2026-11-24 06:51:09.240043132 +0530
-+++ Square-master/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt	2026-11-24 12:39:47.507525097 +0530
+diff -ruN a/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt b/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt
+--- a/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt	2026-11-30 14:31:03.018233739 +0000
++++ b/app/src/main/java/dev/lelonio/square/ui/player/PlayerScreen.kt	2026-11-30 14:31:03.029769161 +0000
 @@ -3017,6 +3017,54 @@
                  color = GlassInkDim,
              )
@@ -2497,9 +2627,9 @@ diff -ruN orig/Square-master/app/src/main/java/dev/lelonio/square/ui/player/Play
              style == dev.lelonio.square.data.PreferencesStore.LyricsStyle.CLASSIC -> CompositionLocalProvider(
                  LocalLayoutDirection provides songDirection,
              ) {
-diff -ruN orig/Square-master/app/src/main/res/values/strings.xml Square-master/app/src/main/res/values/strings.xml
---- Square-orig/app/src/main/res/values/strings.xml	2026-11-24 06:51:09.242185387 +0530
-+++ Square-master/app/src/main/res/values/strings.xml	2026-11-24 12:39:47.511155216 +0530
+diff -ruN a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+--- a/app/src/main/res/values/strings.xml	2026-11-30 14:31:03.020802774 +0000
++++ b/app/src/main/res/values/strings.xml	2026-11-30 14:31:03.031833945 +0000
 @@ -657,6 +657,11 @@
      <string name="lyrics_style_title">Style</string>
      <string name="lyrics_style_animated">Animated</string>
@@ -2512,9 +2642,9 @@ diff -ruN orig/Square-master/app/src/main/res/values/strings.xml Square-master/a
      <string name="lyrics_word">Word by word</string>
      <string name="lyrics_line">By line</string>
      <string name="lyrics_unsynced">Not synced</string>
-diff -ruN orig/Square-master/app/src/main/res/values-de/strings.xml Square-master/app/src/main/res/values-de/strings.xml
---- Square-orig/app/src/main/res/values-de/strings.xml	2026-11-24 06:51:09.241691229 +0530
-+++ Square-master/app/src/main/res/values-de/strings.xml	2026-11-24 12:39:47.512149247 +0530
+diff -ruN a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+--- a/app/src/main/res/values-de/strings.xml	2026-11-30 14:31:03.019866498 +0000
++++ b/app/src/main/res/values-de/strings.xml	2026-11-30 14:31:03.031491465 +0000
 @@ -591,6 +591,11 @@
      <string name="lyrics_style_title">Stil</string>
      <string name="lyrics_style_animated">Animiert</string>
@@ -2527,9 +2657,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-de/strings.xml Square-maste
      <string name="lyrics_word">Wort für Wort</string>
      <string name="lyrics_line">Zeilenweise</string>
      <string name="lyrics_unsynced">Nicht synchron</string>
-diff -ruN orig/Square-master/app/src/main/res/values-es/strings.xml Square-master/app/src/main/res/values-es/strings.xml
---- Square-orig/app/src/main/res/values-es/strings.xml	2026-11-24 06:51:09.241729074 +0530
-+++ Square-master/app/src/main/res/values-es/strings.xml	2026-11-24 12:39:47.513027238 +0530
+diff -ruN a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+--- a/app/src/main/res/values-es/strings.xml	2026-11-30 14:31:03.019901589 +0000
++++ b/app/src/main/res/values-es/strings.xml	2026-11-30 14:31:03.031516008 +0000
 @@ -597,6 +597,11 @@
      <string name="lyrics_style_title">Estilo</string>
      <string name="lyrics_style_animated">Animado</string>
@@ -2542,9 +2672,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-es/strings.xml Square-maste
      <string name="lyrics_word">Palabra por palabra</string>
      <string name="lyrics_line">Por línea</string>
      <string name="lyrics_unsynced">Sin sincronizar</string>
-diff -ruN orig/Square-master/app/src/main/res/values-fr/strings.xml Square-master/app/src/main/res/values-fr/strings.xml
---- Square-orig/app/src/main/res/values-fr/strings.xml	2026-11-24 06:51:09.241779043 +0530
-+++ Square-master/app/src/main/res/values-fr/strings.xml	2026-11-24 12:39:47.514143710 +0530
+diff -ruN a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+--- a/app/src/main/res/values-fr/strings.xml	2026-11-30 14:31:03.019941270 +0000
++++ b/app/src/main/res/values-fr/strings.xml	2026-11-30 14:31:03.031543060 +0000
 @@ -591,6 +591,11 @@
      <string name="lyrics_style_title">Style</string>
      <string name="lyrics_style_animated">Animé</string>
@@ -2557,9 +2687,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-fr/strings.xml Square-maste
      <string name="lyrics_word">Mot à mot</string>
      <string name="lyrics_line">Par ligne</string>
      <string name="lyrics_unsynced">Non synchronisées</string>
-diff -ruN orig/Square-master/app/src/main/res/values-hi/strings.xml Square-master/app/src/main/res/values-hi/strings.xml
---- Square-orig/app/src/main/res/values-hi/strings.xml	2026-11-24 06:51:09.241826069 +0530
-+++ Square-master/app/src/main/res/values-hi/strings.xml	2026-11-24 12:39:47.515647820 +0530
+diff -ruN a/app/src/main/res/values-hi/strings.xml b/app/src/main/res/values-hi/strings.xml
+--- a/app/src/main/res/values-hi/strings.xml	2026-11-30 14:31:03.019980652 +0000
++++ b/app/src/main/res/values-hi/strings.xml	2026-11-30 14:31:03.031578545 +0000
 @@ -606,6 +606,11 @@
      <string name="lyrics_style_title">शैली</string>
      <string name="lyrics_style_animated">एनिमेटेड</string>
@@ -2572,9 +2702,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-hi/strings.xml Square-maste
      <string name="lyrics_word">शब्द-दर-शब्द</string>
      <string name="lyrics_line">पंक्ति-दर-पंक्ति</string>
      <string name="lyrics_unsynced">सिंक नहीं</string>
-diff -ruN orig/Square-master/app/src/main/res/values-it/strings.xml Square-master/app/src/main/res/values-it/strings.xml
---- Square-orig/app/src/main/res/values-it/strings.xml	2026-11-24 06:51:09.241874537 +0530
-+++ Square-master/app/src/main/res/values-it/strings.xml	2026-11-24 12:39:47.517026734 +0530
+diff -ruN a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+--- a/app/src/main/res/values-it/strings.xml	2026-11-30 14:31:03.020020019 +0000
++++ b/app/src/main/res/values-it/strings.xml	2026-11-30 14:31:03.031609698 +0000
 @@ -630,6 +630,11 @@
      <string name="lyrics_style_title">Stile</string>
      <string name="lyrics_style_animated">Animato</string>
@@ -2587,9 +2717,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-it/strings.xml Square-maste
      <string name="lyrics_word">Parola per parola</string>
      <string name="lyrics_line">Per riga</string>
      <string name="lyrics_unsynced">Non sincronizzato</string>
-diff -ruN orig/Square-master/app/src/main/res/values-ja/strings.xml Square-master/app/src/main/res/values-ja/strings.xml
---- Square-orig/app/src/main/res/values-ja/strings.xml	2026-11-24 06:51:09.241917074 +0530
-+++ Square-master/app/src/main/res/values-ja/strings.xml	2026-11-24 12:39:47.518275418 +0530
+diff -ruN a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+--- a/app/src/main/res/values-ja/strings.xml	2026-11-30 14:31:03.020106245 +0000
++++ b/app/src/main/res/values-ja/strings.xml	2026-11-30 14:31:03.031641840 +0000
 @@ -647,6 +647,11 @@
      <string name="lyrics_style_title">表示スタイル</string>
      <string name="lyrics_style_animated">アニメーション</string>
@@ -2602,9 +2732,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-ja/strings.xml Square-maste
      <string name="lyrics_word">単語単位で同期</string>
      <string name="lyrics_line">行単位で同期</string>
      <string name="lyrics_unsynced">未同期</string>
-diff -ruN orig/Square-master/app/src/main/res/values-ko/strings.xml Square-master/app/src/main/res/values-ko/strings.xml
---- Square-orig/app/src/main/res/values-ko/strings.xml	2026-11-24 06:51:09.241961172 +0530
-+++ Square-master/app/src/main/res/values-ko/strings.xml	2026-11-24 12:39:47.520023409 +0530
+diff -ruN a/app/src/main/res/values-ko/strings.xml b/app/src/main/res/values-ko/strings.xml
+--- a/app/src/main/res/values-ko/strings.xml	2026-11-30 14:31:03.020151361 +0000
++++ b/app/src/main/res/values-ko/strings.xml	2026-11-30 14:31:03.031673177 +0000
 @@ -615,6 +615,11 @@
      <string name="lyrics_style_title">스타일</string>
      <string name="lyrics_style_animated">애니메이션</string>
@@ -2617,9 +2747,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-ko/strings.xml Square-maste
      <string name="lyrics_word">단어별</string>
      <string name="lyrics_line">줄별</string>
      <string name="lyrics_unsynced">동기화되지 않음</string>
-diff -ruN orig/Square-master/app/src/main/res/values-pt/strings.xml Square-master/app/src/main/res/values-pt/strings.xml
---- Square-orig/app/src/main/res/values-pt/strings.xml	2026-11-24 06:51:09.242001596 +0530
-+++ Square-master/app/src/main/res/values-pt/strings.xml	2026-11-24 12:39:47.521396164 +0530
+diff -ruN a/app/src/main/res/values-pt/strings.xml b/app/src/main/res/values-pt/strings.xml
+--- a/app/src/main/res/values-pt/strings.xml	2026-11-30 14:31:03.020620285 +0000
++++ b/app/src/main/res/values-pt/strings.xml	2026-11-30 14:31:03.031699028 +0000
 @@ -591,6 +591,11 @@
      <string name="lyrics_style_title">Estilo</string>
      <string name="lyrics_style_animated">Animado</string>
@@ -2632,9 +2762,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-pt/strings.xml Square-maste
      <string name="lyrics_word">Palavra por palavra</string>
      <string name="lyrics_line">Por linha</string>
      <string name="lyrics_unsynced">Não sincronizada</string>
-diff -ruN orig/Square-master/app/src/main/res/values-ru/strings.xml Square-master/app/src/main/res/values-ru/strings.xml
---- Square-orig/app/src/main/res/values-ru/strings.xml	2026-11-24 06:51:09.242042412 +0530
-+++ Square-master/app/src/main/res/values-ru/strings.xml	2026-11-24 12:39:47.523154977 +0530
+diff -ruN a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+--- a/app/src/main/res/values-ru/strings.xml	2026-11-30 14:31:03.020662420 +0000
++++ b/app/src/main/res/values-ru/strings.xml	2026-11-30 14:31:03.031729608 +0000
 @@ -620,6 +620,11 @@
      <string name="lyrics_style_title">Стиль</string>
      <string name="lyrics_style_animated">Анимированный</string>
@@ -2647,9 +2777,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-ru/strings.xml Square-maste
      <string name="lyrics_word">По словам</string>
      <string name="lyrics_line">По строкам</string>
      <string name="lyrics_unsynced">Без синхронизации</string>
-diff -ruN orig/Square-master/app/src/main/res/values-tr/strings.xml Square-master/app/src/main/res/values-tr/strings.xml
---- Square-orig/app/src/main/res/values-tr/strings.xml	2026-11-24 06:51:09.242083802 +0530
-+++ Square-master/app/src/main/res/values-tr/strings.xml	2026-11-24 12:39:47.524950905 +0530
+diff -ruN a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+--- a/app/src/main/res/values-tr/strings.xml	2026-11-30 14:31:03.020712761 +0000
++++ b/app/src/main/res/values-tr/strings.xml	2026-11-30 14:31:03.031775849 +0000
 @@ -604,6 +604,11 @@
      <string name="lyrics_style_title">Stil</string>
      <string name="lyrics_style_animated">Animasyonlu</string>
@@ -2662,9 +2792,9 @@ diff -ruN orig/Square-master/app/src/main/res/values-tr/strings.xml Square-maste
      <string name="lyrics_word">Kelime kelime</string>
      <string name="lyrics_line">Satır satır</string>
      <string name="lyrics_unsynced">Senkronize değil</string>
-diff -ruN orig/Square-master/app/src/main/res/values-vi/strings.xml Square-master/app/src/main/res/values-vi/strings.xml
---- Square-orig/app/src/main/res/values-vi/strings.xml	2026-11-24 06:51:09.242125718 +0530
-+++ Square-master/app/src/main/res/values-vi/strings.xml	2026-11-24 12:39:47.526502289 +0530
+diff -ruN a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
+--- a/app/src/main/res/values-vi/strings.xml	2026-11-30 14:31:03.020747090 +0000
++++ b/app/src/main/res/values-vi/strings.xml	2026-11-30 14:31:03.031805021 +0000
 @@ -650,6 +650,11 @@
      <string name="lyrics_style_title">Kiểu</string>
      <string name="lyrics_style_animated">Động</string>
